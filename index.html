@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AgriConnect brings local farmers and customers together.">
+  <title>AgriConnect | Farm to community</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #203328;
+      --muted: #64746a;
+      --green: #2f6847;
+      --green-dark: #214b35;
+      --cream: #f7f7ef;
+      --line: #e2e8dd;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      color: var(--green-dark);
+      font-size: 1.25rem;
+      font-weight: 750;
+      letter-spacing: -.04em;
+      text-decoration: none;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+    nav a { color: var(--muted); font-size: .92rem; font-weight: 650; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { color: var(--green-dark); text-decoration: underline; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr);
+      align-items: center;
+      gap: 56px;
+      padding: 86px 0 78px;
+    }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1.03;
+    }
+    .intro { max-width: 550px; margin: 22px 0 28px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 19px;
+      border: 1px solid var(--green);
+      border-radius: 6px;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover, .button:focus-visible { background: var(--green-dark); }
+    .button.secondary { background: transparent; color: var(--green-dark); }
+    .button.secondary:hover, .button.secondary:focus-visible { background: #eaf0e8; }
+    .visual {
+      min-height: 330px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 48% 48% 8px 8px;
+      background:
+        radial-gradient(ellipse at 68% 32%, #e9c66c 0 8%, transparent 8.5%),
+        linear-gradient(160deg, transparent 0 40%, #91b56f 40.2% 55%, transparent 55.2%),
+        linear-gradient(18deg, #5f8c58 0 37%, #b9cf8c 37.2% 60%, #dfe9bf 60.2% 72%, #d5e6d9 72.2%);
+    }
+    .visual::after {
+      content: "";
+      position: absolute;
+      inset: 62% -10% -30%;
+      border-radius: 50% 50% 0 0;
+      background: repeating-linear-gradient(165deg, transparent 0 20px, rgb(255 255 255 / 28%) 21px 23px);
+    }
+    .visual-label {
+      position: absolute;
+      z-index: 1;
+      right: 18px;
+      bottom: 18px;
+      left: 18px;
+      padding: 13px 15px;
+      border: 1px solid rgb(255 255 255 / 60%);
+      border-radius: 6px;
+      background: rgb(255 255 255 / 88%);
+      color: var(--green-dark);
+      font-size: .85rem;
+      font-weight: 700;
+    }
+    .section { padding: 36px 0 76px; }
+    .section h2 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+    }
+    .section-lead { max-width: 620px; margin: 0 0 24px; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); }
+    footer { padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; padding: 58px 0; }
+      .visual { min-height: 240px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      header { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; padding: 15px 0; }
+      nav { gap: 14px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">AgriConnect</a>
+      <nav aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="https://agriconnect-project-ddcm.onrender.com/upload">Upload produce</a>
+        <a href="https://agriconnect-project-ddcm.onrender.com/my-products">My listings</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Farm to community</p>
+          <h1 id="page-title">Good food starts with a good connection.</h1>
+          <p class="intro">
+            AgriConnect helps local farmers share their produce with the people
+            and communities who want it fresh.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://agriconnect-project-ddcm.onrender.com/upload">Share your produce</a>
+            <a class="button secondary" href="https://agriconnect-project-ddcm.onrender.com/my-products">Find your listings</a>
+          </div>
+        </div>
+        <div class="visual" role="img" aria-label="Illustration of green fields beneath a sunny sky">
+          <div class="visual-label">Local harvests. Stronger connections.</div>
+        </div>
+      </section>
+
+      <section class="section" id="how-it-works" aria-labelledby="how-heading">
+        <p class="eyebrow">Simple and direct</p>
+        <h2 id="how-heading">A connection that grows both ways.</h2>
+        <p class="section-lead">
+          Farmers can publish a product listing, and return later to look up
+          their listings using their mobile number.
+        </p>
+        <div class="cards">
+          <article class="card">
+            <h3>For farmers</h3>
+            <p>Add your produce, price, location, and a photo to share what is in season.</p>
+          </article>
+          <article class="card">
+            <h3>For your listings</h3>
+            <p>Open your listings page and search with the mobile number used when uploading.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      AgriConnect static landing page. Product uploads and listing searches run on Render.
+    </footer>
+  </div>
+</body>
+</html>
